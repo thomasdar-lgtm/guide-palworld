@@ -194,7 +194,10 @@ h3 .gic{width:22px;height:22px;vertical-align:-5px}
 .gi .t span{font-size:12px;color:var(--mut)}
 .gi .c{color:var(--mut);font-size:20px}
 .maptools{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.maptools .habbar{flex:1;margin:0}
+.maptools .habbar{flex:1;margin:0;min-width:0;overflow:hidden;white-space:nowrap}
+.habbar #habOpen{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.habbar .dot{flex:none}
+.habbar .x{flex:none;font-size:18px;padding:2px 8px;margin-left:auto}
 .habbar.empty{border:none;padding:0;background:none}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-weight:650;font-size:13px;cursor:pointer;white-space:nowrap}
 details.more{margin-top:6px}
@@ -311,6 +314,7 @@ details.more>summary::-webkit-details-marker{display:none}
       <div class="filters" id="mapF" style="padding-top:0"></div>
       <div class="lvl"><span class="mut">Mon niveau</span><input type="range" id="lvl" min="1" max="80"><b id="lvlV">1</b></div>
       <p class="mut" style="font-size:12px">Les repères trop forts pour ton niveau (+5) sont grisés.</p>
+      <p class="mut" style="font-size:12px">« Trouver un Pal » : zones <span class="dot" style="background:#ffcf5a"></span> de jour, <span class="dot" style="background:#8fb4ff"></span> de nuit, <span class="dot" style="background:#ff8a65"></span> Alpha. Les autres repères sont grisés tant qu'un Pal est affiché ; ✕ pour l'enlever.</p>
       <details class="more"><summary>⚙️ Fond de carte et mes points</summary>
     <div class="card" id="bgCard">
       <h3>🖼️ Fond de carte</h3>
@@ -826,7 +830,7 @@ details.more>summary::-webkit-details-marker{display:none}
 
 </main>
 
-<footer>Guide Palworld 1.0 · v29 · données version 1.0.2</footer>
+<footer>Guide Palworld 1.0 · v30 · données version 1.0.2</footer>
 
 <nav class="bnav" id="bnav">
   <button data-t="accueil"><img class="ic" src="nav-accueil.png" alt="">Accueil</button>
@@ -873,7 +877,7 @@ details.more>summary::-webkit-details-marker{display:none}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "29";
+  var APP_VERSION = "30";
   var KEY = "pwguide_v1";
   var TABS = {accueil:"Accueil", pals:"Pals", carte:"Carte", guide:"Guide"};
 
@@ -2123,7 +2127,7 @@ details.more>summary::-webkit-details-marker{display:none}
       return;
     }
     var C = D.cell, r = C * 0.5;
-    bar.innerHTML = '🐾 <b class="lk" id="habOpen">' + esc(p.f) + '</b>' + (H.d.length ? '<span class="dot" style="background:#ffcf5a"></span>jour' : '') + (H.n.length ? '<span class="dot" style="background:#8fb4ff"></span>nuit' : '') + (H.pts.length ? '<span class="dot" style="background:#ff8a65"></span>Alpha' : '') + '<span class="x" id="habX">✕</span>';
+    bar.innerHTML = '🐾 <b class="lk" id="habOpen">' + esc(p.f) + '</b>' + (H.d.length ? '<span class="dot" title="jour" style="background:#ffcf5a"></span>' : '') + (H.n.length ? '<span class="dot" title="nuit" style="background:#8fb4ff"></span>' : '') + (H.pts.length ? '<span class="dot" title="Alpha" style="background:#ff8a65"></span>' : '') + '<span class="x" id="habX">✕</span>';
     bar.classList.add("on"); bar.classList.remove("empty");
     $("habOpen").onclick = function(){ openPal(p.i); };
     $("habX").onclick = function(){ state.hab = null; save(); drawMarkers(); };
