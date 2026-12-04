@@ -201,6 +201,13 @@ h3 .gic{width:22px;height:22px;vertical-align:-5px}
 .habbar.empty{border:none;padding:0;background:none}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-weight:650;font-size:13px;cursor:pointer;white-space:nowrap}
 details.more{margin-top:6px}
+.och{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;border-radius:999px;background:var(--card2);border:1px solid var(--line);margin:4px 4px 0 0;font-size:13px;color:inherit;cursor:pointer;max-width:100%}
+.och img{width:24px;height:24px;object-fit:contain;flex:none}
+.och b{font-weight:800;color:var(--acc2)}
+.och .pim{width:24px;height:24px;border-radius:50%;overflow:hidden;flex:none}
+.och .pim img{width:100%;height:100%}
+.rar1{color:#58c472}.rar2{color:#4ea8ff}.rar3{color:#c58cff}.rar4{color:#ffb347}
+details.ud{margin-top:8px}details.ud summary{cursor:pointer;font-weight:700;padding:6px 0}
 .card ol,.card ul{padding-left:22px}
 .pvt td:first-child{width:52%}
 .pvt .pv{font-size:14px;padding:5px 8px 5px 10px}
@@ -309,6 +316,13 @@ details.more>summary::-webkit-details-marker{display:none}
     <div class="filters" id="pasF"></div>
     <div class="cnt" id="pasN"></div>
     <div id="pasList"><p class="mut">Chargement…</p></div>
+  </div>
+  <div class="pan" data-p="Objets">
+    <input class="inp" id="objQ" type="search" placeholder="Nom ou effet (ex. lingot, soufre, vitesse)…" autocomplete="off">
+    <div class="filters" id="objF"></div>
+    <div class="cnt" id="objN"></div>
+    <div id="objList"><p class="mut">Chargement…</p></div>
+    <p class="mut sp" style="font-size:12px">Noms et descriptions : textes officiels du jeu 1.0.5 (via PalStudio). Recettes et butins : palworld-helper, PalSphere. © Pocketpair.</p>
   </div>
 </div>
 
@@ -955,7 +969,7 @@ details.more>summary::-webkit-details-marker{display:none}
 
 </main>
 
-<footer>Guide Palworld 1.0 · v32 · données version 1.0.2</footer>
+<footer>Guide Palworld 1.0 · v33 · données version 1.0.2</footer>
 
 <nav class="bnav" id="bnav">
   <button data-t="accueil"><img class="ic" src="nav-accueil.png" alt="">Accueil</button>
@@ -1002,7 +1016,7 @@ details.more>summary::-webkit-details-marker{display:none}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "32";
+  var APP_VERSION = "33";
   var KEY = "pwguide_v1";
   var TABS = {accueil:"Accueil", pals:"Pals", carte:"Carte", guide:"Guide"};
 
@@ -1125,7 +1139,7 @@ details.more>summary::-webkit-details-marker{display:none}
     if(s.top){ if(curTopic !== s.top) showTopicUI(s.top); } else hideTopicUI();
     if(s.pal != null){
       curPal = s.pal;
-      loadData().then(function(){ renderSheet(s.pal); $("sheet").classList.add("on"); });
+      (typeof s.pal === "string" ? loadObj() : loadData()).then(function(){ renderSheet(s.pal); $("sheet").classList.add("on"); });
     } else { curPal = null; $("sheet").classList.remove("on"); }
     navLock = false;
     if(afterPop){ var f = afterPop; afterPop = null; setTimeout(f, 0); }
@@ -1443,6 +1457,7 @@ details.more>summary::-webkit-details-marker{display:none}
   var pairShow = 30;
   var shPart = "info";
   function renderSheet(i){
+    if(typeof i === "string" && i.indexOf("o:") === 0){ renderObjSheet(+i.slice(2)); return; }
     var p = D.pals[i]; pairShow = 30;
     $("shTitle").textContent = "#" + p.no + " " + p.f;
     var eg = egg(p), pairs = easy(rev()[i]);
@@ -1476,7 +1491,9 @@ details.more>summary::-webkit-details-marker{display:none}
     }
     if(p.sk.length) c += '<div class="card"><h3>⚔️ Attaques</h3><table class="tbl">' + p.sk.map(function(s){ return '<tr><td>' + tag(s[1]) + '</td><td><b>' + esc(s[0]) + '</b></td><td class="mut">niv. ' + s[2] + '</td></tr>'; }).join("") + '</table></div>';
     c += '<a class="btn ghost" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://palworld.wiki.gg/wiki/' + encodeURIComponent(p.n.replace(/ /g, "_")) + '">Fiche complète sur le wiki ↗</a>';
-    $("shBody").innerHTML = head + '<div id="shP-info">' + a + '</div><div id="shP-breed">' + b + '</div><div id="shP-fight">' + c + '</div>';
+    $("shBody").innerHTML = head + '<div id="shP-info">' + a + '<div id="shLoot"></div></div><div id="shP-breed">' + b + '</div><div id="shP-fight">' + c + '</div>';
+    loadObj().then(function(){ var el = $("shLoot"); if(!el || curPal !== i) return; var L = O.filter(function(o){ return o.dr && o.dr.some(function(d){ return d[0] === i; }); });
+      if(L.length) el.innerHTML = '<div class="card"><h3>🎁 Butin</h3>' + L.map(function(o){ var d = o.dr.filter(function(x){ return x[0] === i; })[0]; return objChip(o.x, d[1] + (d[2] !== "100%" ? " · " + d[2] : "")); }).join("") + '</div>'; }).catch(function(){});
     function part(s){ shPart = s; ["info","breed","fight"].forEach(function(k){ $("shP-" + k).hidden = k !== s; }); $("shSeg").querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x.dataset.s === s); }); }
     $("shSeg").querySelectorAll("button").forEach(function(x){ x.addEventListener("click", function(){ part(x.dataset.s); }); });
     part("info");
@@ -1502,6 +1519,12 @@ details.more>summary::-webkit-details-marker{display:none}
     }
   }
   document.addEventListener("click", function(e){
+    var o = e.target.closest ? e.target.closest("[data-oi]") : null;
+    if(o){ e.preventDefault(); openObj(+o.getAttribute("data-oi")); return; }
+    var om = e.target.closest ? e.target.closest("[data-omap]") : null;
+    if(om){ e.preventDefault(); hideSheet(); focusPoint(om.getAttribute("data-omap")); return; }
+  });
+  document.addEventListener("click", function(e){
     var t = e.target.closest ? e.target.closest("[data-pi],[data-pal],[data-goto]") : null;
     if(!t) return;
     if(t.hasAttribute("data-pi")){ e.preventDefault(); openPal(+t.getAttribute("data-pi")); }
@@ -1509,6 +1532,104 @@ details.more>summary::-webkit-details-marker{display:none}
     else { var g = t.getAttribute("data-goto").split("|"); go(g[0], g[1]); if(g[2] === "mut"){ pasFilter = "mut"; renderPas(); } }
   });
 
+
+  /* ---------- Objets (Objetdex) ---------- */
+  var O = null, OBYID = {}, objP = null, objCat = "mat";
+  var OCAT = [["all","Tous"],["mat","Matériaux"],["food","Nourriture"],["cons","Consommables"],["sphere","Sphères"],["ammo","Munitions"],["arme","Armes"],["armure","Armures et boucliers"],["acc","Accessoires"],["pal","Équipement de Pal"],["oeuf","Œufs"],["cle","Objets clés et implants"]];
+  var OCN = {}; OCAT.forEach(function(c){ OCN[c[0]] = c[1]; });
+  var RAR = ["Commun","Inhabituel","Rare","Épique","Légendaire"];
+  var OREMAP = {CopperOre:"ore", Coal:"coal", Sulfur:"sulfur", Quartz:"quartz", CrudeOil:"oil", Chromium:"chromite", RainbowCrystal:"hexolite", ManganeseOre:"coralum", SkyIslandOre:"soralite", WorldTreeOre:"paloxite"};
+  var OSRC = {
+    Wood:"Frappe ou coupe les arbres. À la base : Pals Bûcheronnage + site d'abattage.",
+    Stone:"Frappe les rochers (pioche). À la base : Pals Minage + carrière.",
+    Pal_crystal_S:"Pierres bleues brillantes, souvent près de l'eau (pioche).",
+    MeteorDrop:"Chutes de météorites (environ toutes les 3 h) et Pals Xeno (Xenovader, Xenogard, Xenolord).",
+    AncientParts3:"Expéditions (toujours) : de 5-7 (Prairies) à 23-25 (Terres Astrales), 25-30 en difficile. Bonus de pêche.",
+    AncientParts2:"Boss de raid (Bellanoir 1-3, Xenolord 3-6, Hartalis 4-7), grand coffre des plateformes pétrolières, expéditions de fin de partie, Silvance et Dandilord (Arbre-Monde), recycleur de reliques.",
+    PalCrystal_Ex:"Pals Alpha et chanceux, coffres rares, expéditions.",
+    DogCoin:"Mimog (14 à 250 selon le niveau), coffres des ruines antiques (20-50), tas de ferraille, groupes ennemis.",
+    BattleTicket:"Arène : 1 à 25 par victoire selon le rang, gros bonus à la 1re victoire de chaque rang.",
+    WorldTreeRelic_01:"Arbre-Monde : expéditions, Pals et coffres. À recycler au recycleur de reliques.",
+    WorldTreeRelic_02:"Arbre-Monde : expéditions, Pals et coffres. À recycler au recycleur de reliques.",
+    WorldTreeRelic_03:"Arbre-Monde : expéditions, Pals et coffres. À recycler au recycleur de reliques.",
+    WorldTreeRelic_04:"Arbre-Monde : expéditions, Pals et coffres. À garder pour le recycleur de reliques.",
+    WorldTreeRelic_05:"Arbre-Monde : la plus rare. Seule à donner Marche Céleste et les passifs de mutation au recycleur.",
+    Wood_WorldTree:"Arbres de l'Arbre-Monde et recycleur de reliques.",
+    PalUpgradeStone:"Pals de nuit (Daedream, Nox, Tombat…), coffres de donjon. À la Statue de Puissance.",
+    PalUpgradeStone2:"Pals des hauteurs (Helzephyr…), coffres de donjon.",
+    PalUpgradeStone3:"Alphas (Anubis, Necromus, Blazamut…), coffres de donjon."
+  };
+  function loadObj(){
+    if(O) return Promise.resolve(O);
+    if(!objP) objP = Promise.all([loadData(), fetch("objets.json").then(function(r){ if(!r.ok) throw 0; return r.json(); })]).then(function(r){
+      O = r[1].items; O.forEach(function(o, i){ o.x = i; OBYID[o.id] = i; o.kn = norm(o.n); o.kd = norm(o.d || ""); }); return O;
+    }).catch(function(e){ objP = null; throw e; });
+    return objP;
+  }
+  function oimg(o, sz){ return o.i ? '<img loading="lazy" alt="" src="ic/o/' + encodeURIComponent(o.id) + '.webp"' + (sz ? ' style="width:' + sz + 'px;height:' + sz + 'px"' : '') + '>' : '<span>' + esc(o.n.charAt(0)) + '</span>'; }
+  function objChip(i, extra){
+    if(typeof i !== "number"){ return '<span class="och">' + esc(String(i)) + (extra != null ? ' <b>' + esc(String(extra)) + '</b>' : '') + '</span>'; }
+    var o = O[i]; return '<button class="och" data-oi="' + i + '">' + oimg(o) + esc(o.n) + (extra != null ? ' <b>' + esc(String(extra)) + '</b>' : '') + '</button>';
+  }
+  function rarTag(r){ return r > 0 ? ' <span class="rar' + Math.min(r, 4) + '">' + RAR[Math.min(r, 4)] + '</span>' : ''; }
+  OCAT.forEach(function(c){
+    var b = document.createElement("button"); b.textContent = c[1]; b.dataset.f = c[0]; if(c[0] === objCat) b.className = "on";
+    b.addEventListener("click", function(){ objCat = c[0]; $("objF").querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x.dataset.f === objCat); }); renderObj(); });
+    $("objF").appendChild(b);
+  });
+  $("objQ").addEventListener("input", function(){ renderObj(); });
+  function renderObj(){
+    if(!O){ loadObj().then(renderObj).catch(function(){ $("objList").innerHTML = '<div class="card warn">Impossible de charger les objets. Vérifie ta connexion puis rouvre l\'onglet.</div>'; }); return; }
+    var q = norm($("objQ").value.trim());
+    var inCat = O.filter(function(o){ return q ? true : (objCat === "all" || o.c === objCat); });
+    var byName = [], byDesc = [];
+    inCat.forEach(function(o){
+      if(q && objCat !== "all" && o.c !== objCat){ if(o.kn.indexOf(q) === -1) return; }
+      if(!q || o.kn.indexOf(q) !== -1) byName.push(o); else if(q.length >= 3 && o.kd.indexOf(q) !== -1) byDesc.push(o);
+    });
+    var cmp = function(x, y){ return x.n.localeCompare(y.n, "fr"); };
+    byName.sort(cmp); byDesc.sort(cmp);
+    var list = byName.concat(byDesc), MAX = 150;
+    $("objN").textContent = list.length + " objet" + (list.length > 1 ? "s" : "") + (q ? "" : " · " + OCN[objCat]) + (list.length > MAX ? " · " + MAX + " affichés, affine la recherche" : "");
+    var html = list.slice(0, MAX).map(function(o){
+      return '<button class="dx" data-oi="' + o.x + '"><div class="im">' + oimg(o) + '</div><div class="tx"><div class="nm">' + esc(o.n) + '</div><div class="mut" style="font-size:12px">' + OCN[o.c] + rarTag(o.r) + '</div></div>' + (o.t ? '<div class="wk2">tech ' + o.t + '</div>' : '') + '</button>';
+    });
+    var box = $("objList"); box.className = html.length ? "dxl" : ""; box.innerHTML = html.length ? html.join("") : '<div class="card mut">Aucun objet.</div>';
+  }
+  function openObj(i){
+    loadObj().then(function(){ curPal = "o:" + i; renderObjSheet(i); $("sheet").classList.add("on"); $("shBody").scrollTop = 0; pushNav(); });
+  }
+  function renderObjSheet(i){
+    var o = O[i]; $("shTitle").textContent = o.n;
+    var h = '<div class="big"><div class="im">' + oimg(o) + '</div><div><h2>' + esc(o.n) + '</h2><div class="mut">' + OCN[o.c] + rarTag(o.r) + (o.w != null ? ' · poids ' + o.w : '') + '</div></div></div>';
+    if(o.d) h += '<p class="sp">' + esc(o.d).replace(/\n/g, "<br>") + '</p>';
+    var g = '', any = false;
+    if(OSRC[o.id]){ g += '<p>📍 ' + esc(OSRC[o.id]) + '</p>'; any = true; }
+    var ok = OREMAP[o.id];
+    if(ok){ ORES.forEach(function(r, k){ if(r[0] === ok){ g += '<p>⛏️ ' + esc(r[3]) + '</p><button class="btn ghost" data-omap="o-' + k + '-0">📍 Voir sur la carte (' + r[2].length + ' gisement' + (r[2].length > 1 ? 's' : '') + ')</button>'; any = true; } }); }
+    if(o.m){
+      g += '<h3 class="sp">🔨 Fabrication' + (o.q ? ' <span class="mut">(×' + o.q + ')</span>' : '') + '</h3><div>' + o.m.map(function(m){ return objChip(m[0], "×" + m[1]); }).join("") + '</div>';
+      if(o.s && o.s.length) g += '<p class="mut sp">À : ' + o.s.map(esc).join(", ") + '</p>';
+      if(o.t) g += '<p class="mut">Débloqué au niveau tech ' + o.t + '</p>';
+      any = true;
+    } else if(o.t){ g += '<p class="mut">Débloqué au niveau tech ' + o.t + '</p>'; any = true; }
+    if(o.dr){
+      var dr = o.dr.slice().sort(function(a, b){ return cost(a[0]) - cost(b[0]); });
+      var chip = function(d){ var p = D.pals[d[0]]; return '<button class="och" data-pi="' + d[0] + '"><span class="pim"><img loading="lazy" alt="" src="ic/p/' + p.c + '.webp"></span>' + esc(p.f) + ' <b>' + esc(d[1]) + '</b>' + (d[2] !== "100%" ? ' <span class="mut">' + esc(d[2]) + '</span>' : '') + '</button>'; };
+      g += '<h3 class="sp">🐾 Sur les Pals <span class="mut">(vaincus ou découpés)</span></h3><div>' + dr.slice(0, 10).map(chip).join("") + '</div>';
+      if(dr.length > 10) g += '<details class="ud"><summary>Voir les ' + (dr.length - 10) + ' autres</summary>' + dr.slice(10).map(chip).join("") + '</details>';
+      any = true;
+    }
+    if(!any) g += '<p class="mut">Ni recette ni Pal connus : coffres, marchands, quêtes ou expéditions.</p>';
+    h += '<div class="card"><h3>Comment l\'obtenir</h3>' + g + '</div>';
+    if(o.u || o.b){
+      var u = '<div class="card"><h3>À quoi il sert</h3>';
+      if(o.u) u += '<details class="ud"><summary>Fabriquer ' + o.u.length + ' objet' + (o.u.length > 1 ? 's' : '') + '</summary>' + o.u.map(function(x){ return objChip(x); }).join("") + '</details>';
+      if(o.b) u += '<details class="ud"><summary>Construire ' + o.b.length + ' bâtiment' + (o.b.length > 1 ? 's' : '') + '</summary><p class="mut">' + o.b.map(esc).join(" · ") + '</p></details>';
+      h += u + '</div>';
+    }
+    $("shBody").innerHTML = h;
+  }
   /* Liste du Paldex */
   var dexFilter = "all", dexWork = null;
   var DEXF = [["all","Tous"],["tip","⭐ Conseillés"],["sad","[[i/saddle]] Montures"],["huge","[[egg/neutral]] Œufs énormes"]];
@@ -1682,7 +1803,7 @@ details.more>summary::-webkit-details-marker{display:none}
     $("pasF").appendChild(b);
   });
   $("pasQ").addEventListener("input", renderPas);
-  function renderPalsTab(){ renderDex(); renderBr(); renderPas(); }
+  function renderPalsTab(){ renderDex(); renderBr(); renderPas(); if(state.sub.pals === "Objets") renderObj(); }
 
   /* ---------- Types ---------- */
   var STRONG = {fire:["grass","ice"], water:["fire"], elec:["water"], ground:["elec"], grass:["ground"], ice:["dragon"], dragon:["dark"], dark:["neutral"], neutral:[]};
