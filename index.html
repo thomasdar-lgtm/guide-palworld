@@ -973,7 +973,7 @@ details.more>summary::-webkit-details-marker{display:none}
 
 </main>
 
-<footer>Guide Palworld 1.0 · v34 · données version 1.0.2</footer>
+<footer>Guide Palworld 1.0 · v35 · données version 1.0.2</footer>
 
 <nav class="bnav" id="bnav">
   <button data-t="accueil"><img class="ic" src="nav-accueil.png" alt="">Accueil</button>
@@ -1020,7 +1020,7 @@ details.more>summary::-webkit-details-marker{display:none}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "34";
+  var APP_VERSION = "35";
   var KEY = "pwguide_v1";
   var TABS = {accueil:"Accueil", pals:"Pals", carte:"Carte", guide:"Guide"};
 
@@ -1591,14 +1591,20 @@ details.more>summary::-webkit-details-marker{display:none}
       if(q && objCat !== "all" && o.c !== objCat){ if(o.kn.indexOf(q) === -1) return; }
       if(!q || o.kn.indexOf(q) !== -1) byName.push(o); else if(q.length >= 3 && o.kd.indexOf(q) !== -1) byDesc.push(o);
     });
-    var cmp = function(x, y){ return x.n.localeCompare(y.n, "fr"); };
+    var tier = !q && (objCat === "arme" || objCat === "armure" || objCat === "acc");
+    var cmp = function(x, y){ if(tier){ var d = (x.t || 999) - (y.t || 999); if(d) return d; } return x.n.localeCompare(y.n, "fr"); };
     byName.sort(cmp); byDesc.sort(cmp);
     var list = byName.concat(byDesc), MAX = 150;
     $("objN").textContent = list.length + " objet" + (list.length > 1 ? "s" : "") + (q ? "" : " · " + OCN[objCat]) + (list.length > MAX ? " · " + MAX + " affichés, affine la recherche" : "");
     var html = list.slice(0, MAX).map(function(o){
-      return '<button class="dx" data-oi="' + o.x + '"><div class="im">' + oimg(o) + '</div><div class="tx"><div class="nm">' + esc(o.n) + '</div><div class="mut" style="font-size:12px">' + OCN[o.c] + rarTag(o.r) + '</div></div>' + (o.t ? '<div class="wk2">tech ' + o.t + '</div>' : '') + '</button>';
+      return '<button class="dx" data-oi="' + o.x + '"><div class="im">' + oimg(o) + '</div><div class="tx"><div class="nm">' + esc(o.n) + '</div><div class="mut" style="font-size:12px">' + objSub(o) + rarTag(o.r) + '</div></div>' + (o.t ? '<div class="wk2">tech ' + o.t + '</div>' : '') + '</button>';
     });
     var box = $("objList"); box.className = html.length ? "dxl" : ""; box.innerHTML = html.length ? html.join("") : '<div class="card mut">Aucun objet.</div>';
+  }
+  function objSub(o){
+    if(o.st){ var a = o.st[0]; if(a[0] !== "Durabilité") return esc(a[0] + " " + a[1]); }
+    if(o.fx) return esc(o.fx[0]);
+    return OCN[o.c];
   }
   function openObj(i){
     loadObj().then(function(){ curPal = "o:" + i; renderObjSheet(i); $("sheet").classList.add("on"); $("shBody").scrollTop = 0; pushNav(); });
@@ -1607,6 +1613,13 @@ details.more>summary::-webkit-details-marker{display:none}
     var o = O[i]; $("shTitle").textContent = o.n;
     var h = '<div class="big"><div class="im">' + oimg(o) + '</div><div><h2>' + esc(o.n) + '</h2><div class="mut">' + OCN[o.c] + rarTag(o.r) + (o.w != null ? ' · poids ' + o.w : '') + '</div></div></div>';
     if(o.d) h += '<p class="sp">' + esc(o.d).replace(/\n/g, "<br>") + '</p>';
+    if(o.st || o.fx){
+      h += '<div class="card"><h3>📊 Caractéristiques</h3>';
+      if(o.st) h += '<div>' + o.st.map(function(x){ return '<span class="och" style="cursor:default">' + esc(x[0]) + ' <b>' + x[1] + '</b></span>'; }).join("") + '</div>';
+      if(o.fx) h += '<ul class="l sp">' + o.fx.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>';
+      if(o.fd) h += '<p class="mut">Effet pendant ' + Math.round(o.fd / 60) + ' min après l\'avoir mangé.</p>';
+      h += '</div>';
+    }
     var g = '', any = false;
     if(OSRC[o.id]){ g += '<p>📍 ' + esc(OSRC[o.id]) + '</p>'; any = true; }
     var ok = OREMAP[o.id];
