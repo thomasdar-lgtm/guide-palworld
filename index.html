@@ -201,6 +201,7 @@ h3 .gic{width:22px;height:22px;vertical-align:-5px}
 .habbar.empty{border:none;padding:0;background:none}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-weight:650;font-size:13px;cursor:pointer;white-space:nowrap}
 details.more{margin-top:6px}
+.card ol,.card ul{padding-left:22px}
 body.mapmode{overflow:hidden;padding-bottom:0;overscroll-behavior:none}
 body.mapmode main{padding-top:8px;padding-bottom:0}
 body.mapmode #t-carte .pan.on{display:flex;flex-direction:column;height:calc(100dvh - var(--toph,64px) - var(--nav) - env(safe-area-inset-bottom) - 8px);overflow:hidden}
@@ -399,8 +400,8 @@ details.more>summary::-webkit-details-marker{display:none}
       <p>L'XP dépend de <b>ton</b> niveau, pas de celui du Pal. Capturer des Pals faibles reste rentable longtemps. En visant, le jeu affiche ton compteur ; le Paldeck a un filtre « bonus non terminé ».</p>
     </div>
     <div class="card">
-      <h3>Statuettes → Statue de pouvoir</h3>
-      <p class="mut">Ramasse les statuettes et offre-les à la <b>Statue de pouvoir</b> pour des bonus permanents. Les 407 sont sur la carte (calque Statuettes) : touche-en une puis « Trouvée » pour suivre ta collecte.</p>
+      <h3>Statuettes → Statue de Puissance</h3>
+      <p class="mut">Ramasse les statuettes et offre-les à la <b>Statue de Puissance</b> pour des bonus permanents. Les 407 sont sur la carte (calque Statuettes) : touche-en une puis « Trouvée » pour suivre ta collecte.</p>
       <div class="scroll"><table class="tbl sp">
         <tr><td style="white-space:nowrap"><img class="gic" alt="" src="ic/p/Carbunclo.webp"> <b>Lifmunk</b></td><td>Taux de capture<div class="mut" style="font-size:12px">Meilleure capture (jusqu'à +100 % de puissance) · 155 sur la carte</div></td></tr>
         <tr><td style="white-space:nowrap"><img class="gic" alt="" src="ic/p/LazyDragon.webp"> <b>Relaxaurus</b></td><td>Gain d'EXP<div class="mut" style="font-size:12px">+50 % d'EXP au max (4 statuettes) · 4 sur la carte</div></td></tr>
@@ -612,7 +613,94 @@ details.more>summary::-webkit-details-marker{display:none}
     </div>
     <div class="card">
       <h3>Condensation & Âmes</h3>
-      <p>Fusionner des doublons au <b>condenseur</b> renforce un Pal (max = 48 copies). Les <b>Âmes de Pal</b> à la Statue de pouvoir augmentent PV, attaque, défense, vitesse de travail.</p>
+      <p>Fusionner des doublons au <b>condenseur</b> renforce un Pal (max = 48 copies). Les <b>Âmes de Pal</b> à la Statue de Puissance augmentent PV, attaque, défense, vitesse de travail.</p>
+    </div>
+</section>
+<section class="topic" data-k="opti" data-t="Devenir plus fort" data-ic="i/alpha" data-s="Pals, perso, équipement : le plan complet" data-g="Combat">
+    <div class="card">
+      <h3>Les 3 règles d'or</h3>
+      <ol>
+        <li><b>Niveau :</b> tes Pals de combat doivent être <b>au moins au niveau</b> de l'ennemi, idéalement +5.</li>
+        <li><b>Élément :</b> prends des Pals du type qui bat l'ennemi (rubrique <u data-topic="types" style="cursor:pointer;color:var(--acc)">Faiblesses des types</u>). C'est ×2 de dégâts.</li>
+        <li><b>Qualité plutôt que quantité :</b> 5 Pals bien montés battent 25 Pals moyens.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Rendre un Pal plus fort : les 6 leviers</h3>
+      <p class="mut">Dans l'ordre où les faire. Tout se cumule.</p>
+      <div class="scroll"><table class="tbl sp">
+        <tr><th>Levier</th><th>Gain</th><th>Comment</th></tr>
+        <tr><td><b>1. Niveau</b></td><td>Toutes les stats</td><td>Garde-le dans l'équipe ; manuels de formation (100 / 500 vieux parchemins) et cristaux d'entraînement.</td></tr>
+        <tr><td><b>2. Étoiles</b></td><td>+5 % par étoile (+20 % à 4★), compétence partenaire niv. 5, travail +1</td><td>Condenseur (tech 14) avec des copies issues de l'<b>élevage</b>, ou fruits étoilés (marchand de médailles).</td></tr>
+        <tr><td><b>3. Âmes de Pal</b></td><td>PV, Attaque, Défense (jusqu'à ≈ +60 % à fond)</td><td><b>Statue de Puissance</b> (tech 6). Âmes : Pals de nuit (petites), Helzephyr (moyennes), Alphas et donjons (grandes).</td></tr>
+        <tr><td><b>4. Passifs</b></td><td>Jusqu'à +30 à 50 % d'attaque</td><td>Table de chirurgie (tech 36) + implants, ou élevage. Voir ci-dessous.</td></tr>
+        <tr><td><b>5. Stats cachées</b></td><td>Jusqu'à ≈ +30 %</td><td>Lunettes de l'Aptitude (tech 34) pour garder le meilleur exemplaire. Pals mutés : 90-100.</td></tr>
+        <tr><td><b>6. Éveil</b></td><td>Stats en hausse, définitif</td><td>Fin de partie, sur ton Pal terminé (rubrique <u data-topic="eveil" style="cursor:pointer;color:var(--acc)">Éveil</u>).</td></tr>
+      </table></div>
+      <p class="mut sp">Monte d'abord <b>3 à 5 Pals de combat</b>, pas toute ta Palbox.</p>
+    </div>
+    <div class="card">
+      <h3>Les meilleurs passifs de combat</h3>
+      <div class="scroll"><table class="tbl sp">
+        <tr><th>Passif</th><th>Effet</th><th>Où l'avoir</th></tr>
+        <tr><td><b>Colère Divine</b> 🌈</td><td>Attaque +30 %, Défense +5 %</td><td>Implant du recycleur (unique)</td></tr>
+        <tr><td><b>Légende</b> 🌈</td><td>Attaque +20 %, Défense +20 %, Vitesse +20 %</td><td>Élevage seulement</td></tr>
+        <tr><td><b>Chanceux</b> 🌈</td><td>Attaque +15 %, Défense +15 %</td><td>Pals chanceux, élevage</td></tr>
+        <tr><td><b>Lame du Jugement</b> 🌳</td><td>Attaque +50 %, Défense −30 %</td><td>Implant du recycleur</td></tr>
+        <tr><td><b>Dieu de la Destruction</b> 🌳</td><td>Attaque +40 %, Défense +20 %, PV −50 %</td><td>Implant du recycleur</td></tr>
+        <tr><td><b>Empereur / Seigneur</b> de l'élément</td><td>Dégâts de cet élément +30 %</td><td>Élevage (ex. Empereur Glacial pour un Pal Glace)</td></tr>
+        <tr><td><b>Féroce</b></td><td>Attaque +20 %</td><td>Élevage</td></tr>
+        <tr><td><b>Corps Robuste</b></td><td>Défense +20 %, ne vacille pas</td><td>Implant permanent (officier de prime)</td></tr>
+        <tr><td><b>Sérénité</b></td><td>Recharge −30 %, Attaque +10 %</td><td>Implant permanent (arène)</td></tr>
+        <tr><td><b>Impulsif</b></td><td>Attaque +30 % (travail −50 %)</td><td>Implant permanent (officier de prime)</td></tr>
+      </table></div>
+      <p class="sp"><b>Build simple à viser :</b> Colère Divine ou Impulsif + Féroce + Empereur de son élément + Corps Robuste. <b>Pour toi</b>, un Pal de l'équipe avec <b>Chef d'Assaut</b> (+10 % d'attaque du joueur) et un avec <b>Stratège de Forteresse</b> (+10 % de défense du joueur), tous deux implants permanents.</p>
+      <p class="mut">🌈 arc-en-ciel · 🌳 Arbre-Monde. Implants permanents : réutilisables à l'infini. Effets : données du jeu.</p>
+    </div>
+    <div class="card">
+      <h3>Ton personnage</h3>
+      <table class="tbl">
+        <tr><td><b>Points de stats</b></td><td>Endurance jusqu'à ≈ 200, puis <b>PV</b> et Poids. Rien en vitesse de travail. Remise à zéro : médicament d'oubli.</td></tr>
+        <tr><td><b>Armure</b></td><td>Toujours la plus récente de l'arbre techno, version chaleur / froid selon la zone. Une tenue « allégée » pour récolter, une normale pour combattre.</td></tr>
+        <tr><td><b>Bouclier</b></td><td>Toujours équipé : il encaisse avant tes PV. Change-le dès qu'un meilleur se débloque.</td></tr>
+        <tr><td><b>Arme</b></td><td>Une arme <b>à distance</b> à jour, beaucoup de munitions. Fin de partie : Épée énergétique (tech 73), Fusil à plasma (tech 78), Lance-rayons (tout en haut de l'arbre).</td></tr>
+        <tr><td><b>Nourriture</b></td><td>Mange un plat cuisiné qui donne attaque / défense avant chaque gros combat.</td></tr>
+        <tr><td><b>Soins</b></td><td>Lyleen dans l'équipe (soigne toi et tes Pals), Ange Médecin sur un Pal, potions de résurrection.</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Pendant le combat</h3>
+      <ol>
+        <li>Reste <b>loin</b> et <b>bouge en permanence</b> : laisse ton Pal tenir l'ennemi.</li>
+        <li>Abrite-toi derrière un pilier ou un rocher pendant les grosses attaques.</li>
+        <li>Change de Pal selon l'élément de l'ennemi ; rappelle un Pal presque K.O.</li>
+        <li>Utilise sa <b>compétence partenaire</b> (bouton dédié) dès qu'elle est prête.</li>
+        <li>Pour capturer : baisse les PV, puis sphère. Les <b>Lunettes de dresseur</b> empêchent de le tuer par erreur.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Le plan par étape</h3>
+      <div class="scroll"><table class="tbl sp">
+        <tr><th>Niv.</th><th>À faire</th></tr>
+        <tr><td><b>1-20</b></td><td>Statue de Puissance (tech 6), condenseur (14), ferme d'élevage (19). Capture 5 exemplaires de chaque espèce. Boss 1-2.</td></tr>
+        <tr><td><b>20-35</b></td><td>Âmes de Pal sur tes 3 meilleurs Pals. Lunettes de l'Aptitude (34), autel d'invocation (33). Boss 3. Raid Bellanoir (30).</td></tr>
+        <tr><td><b>35-50</b></td><td>Table de chirurgie (36). Arène : implants Sérénité, Corps Robuste, Chef d'Assaut. Élevage pour les étoiles. Boss 4-5.</td></tr>
+        <tr><td><b>50-62</b></td><td>Pals de combat à 2★ minimum. Boss 6-7. Raids Bellanoir Libero (50) puis Blazamut Ryu (55).</td></tr>
+        <tr><td><b>62-70</b></td><td>Sunreach, boss 8 (68). Raid <b>Xenolord (60) seulement avec des Pals 65+ à 3-4★</b>.</td></tr>
+        <tr><td><b>70-80</b></td><td>Arbre-Monde : recycleur (74) pour les implants 🌈 et 🌳, éveil (67), raid Hartalis (65), boss final (80).</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>Es-tu prêt pour un gros combat ?</h3>
+      <ul>
+        <li>Mes 5 Pals sont au niveau de l'ennemi ou plus.</li>
+        <li>Au moins 3 sont du bon élément, avec 2★ ou plus.</li>
+        <li>Âmes de Pal mises sur PV / Attaque / Défense.</li>
+        <li>Armure et bouclier à jour, arme à distance + munitions.</li>
+        <li>Plat cuisiné mangé, soins et résurrections dans l'inventaire.</li>
+      </ul>
+      <p class="mut">Si un ennemi tue tes Pals en un coup : il est trop fort pour l'instant. Monte d'un palier et reviens. En solo, tu peux aussi baisser les dégâts subis dans les paramètres du monde.</p>
+      <p class="mut">Âmes, stats cachées : estimations de la communauté. Passifs, techno, implants : données du jeu et guides 1.0.</p>
     </div>
 </section>
 <section class="topic" data-k="boss" data-t="Les 9 boss de tour" data-ic="i/tower" data-s="Ordre, niveaux, faiblesses" data-g="Combat">
@@ -815,7 +903,7 @@ details.more>summary::-webkit-details-marker{display:none}
         <tr><td>Transport / Médecine</td><td class="mut">Transporting / Medicine Production</td></tr>
         <tr><td>Ferme d'élevage</td><td class="mut">Breeding Farm</td></tr>
         <tr><td>Condenseur d'essence</td><td class="mut">Pal Essence Condenser</td></tr>
-        <tr><td>Statue de pouvoir</td><td class="mut">Statue of Power</td></tr>
+        <tr><td>Statue de Puissance</td><td class="mut">Statue of Power</td></tr>
         <tr><td>Poste de surveillance</td><td class="mut">Monitoring Stand</td></tr>
         <tr><td>Arbre-Monde</td><td class="mut">World Tree</td></tr>
         <tr><td>Pal Alpha</td><td class="mut">Alpha Pal (boss de zone)</td></tr>
@@ -830,7 +918,7 @@ details.more>summary::-webkit-details-marker{display:none}
 
 </main>
 
-<footer>Guide Palworld 1.0 · v30 · données version 1.0.2</footer>
+<footer>Guide Palworld 1.0 · v31 · données version 1.0.2</footer>
 
 <nav class="bnav" id="bnav">
   <button data-t="accueil"><img class="ic" src="nav-accueil.png" alt="">Accueil</button>
@@ -877,7 +965,7 @@ details.more>summary::-webkit-details-marker{display:none}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "30";
+  var APP_VERSION = "31";
   var KEY = "pwguide_v1";
   var TABS = {accueil:"Accueil", pals:"Pals", carte:"Carte", guide:"Guide"};
 
@@ -1056,7 +1144,7 @@ details.more>summary::-webkit-details-marker{display:none}
     ["s5", "Scierie + Carrière + Ranch", "Bois et pierre automatiques. Chikipi au ranch (œufs)."],
     ["s6", "Première monture", "Direhowl (selle 9), Nitewing (15), Surfent (16)."],
     ["s7", "Fourneau → lingots", "Un Pal Feu (Foxparks) dessus. Les lingots débloquent les vraies armes."],
-    ["s8", "Effigies Relaxaurus + Lifmunk", "À offrir à la Statue de pouvoir : XP et capture."],
+    ["s8", "Effigies Relaxaurus + Lifmunk", "À offrir à la Statue de Puissance : XP et capture."],
     ["s9", "Tour 1 : Zoe & Grizzbolt", "Pals Terre (Rushoar, Fuddler). Fin du tutoriel."]
   ];
 
@@ -1669,7 +1757,7 @@ details.more>summary::-webkit-details-marker{display:none}
     LEGENDS.forEach(function(a, i){ out.push({id:"l-"+i, cat:"legend", n:a[0], lv:a[1], x:a[2], y:a[3], d:"Pal légendaire Alpha"}); });
     ORES.forEach(function(o, i){ o[2].forEach(function(c, j){ out.push({id:"o-" + i + "-" + j, cat:"ore", ic:o[0], n:o[1], x:c[0], y:c[1], d:o[3] + " (position approximative)"}); }); });
     DUNGEONS.forEach(function(a, i){ out.push({id:"d-" + i, cat:"dungeon", n:"Donjon", lv:a[2], x:a[0], y:a[1], d:"Entrée de donjon, niveau " + a[2] + ". Le boss change à chaque visite."}); });
-    STATUES.forEach(function(a, i){ var t = ST_TYPES[a[0]]; out.push({id:"s-" + a[3], sk:a[3], cat:"statue", st:a[0], n:"Statuette de " + t[1], x:a[1], y:a[2], d:t[2] + " : " + t[3] + ". À offrir à la Statue de pouvoir."}); });
+    STATUES.forEach(function(a, i){ var t = ST_TYPES[a[0]]; out.push({id:"s-" + a[3], sk:a[3], cat:"statue", st:a[0], n:"Statuette de " + t[1], x:a[1], y:a[2], d:t[2] + " : " + t[3] + ". À offrir à la Statue de Puissance."}); });
     RIGS.forEach(function(a, i){ out.push({id:"r-" + i, cat:"rig", n:a[0], lv:a[1], x:a[2], y:a[3], d:a[4] + " Pas de voyage rapide : descends de ta monture en arrivant. 3e plateforme (niv. 60) au sud de Feybreak, position non localisée. Position approximative."}); });
     ANTIAIR.forEach(function(a, i){ out.push({id:"aa-" + i, cat:"aa", n:"Base anti-aérienne", lv:60, x:a[0], y:a[1], d:"Missiles contre les montures volantes. Élimine les Guerriers de Feybreak (niv. 52-60) puis pirate le terminal du pilier : détruite pour de bon. Un Pal en cage à libérer. Position approximative."}); });
     FASTS.forEach(function(a, i){ out.push({id:"f-" + i, cat:"fast", n:"Voyage rapide", x:a[0], y:a[1], d:"Statue de voyage rapide : active-la une fois pour t'y téléporter."}); });
