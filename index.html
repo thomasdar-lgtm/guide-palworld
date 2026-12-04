@@ -202,6 +202,11 @@ h3 .gic{width:22px;height:22px;vertical-align:-5px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-weight:650;font-size:13px;cursor:pointer;white-space:nowrap}
 details.more{margin-top:6px}
 .card ol,.card ul{padding-left:22px}
+.pvt td:first-child{width:52%}
+.pvt .pv{font-size:14px;padding:5px 8px 5px 10px}
+#foeOut .fo{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.2))}
+#foeOut .fo .im{width:40px;height:40px;flex:none}
+#foeOut .fo .im img{width:40px;height:40px}
 body.mapmode{overflow:hidden;padding-bottom:0;overscroll-behavior:none}
 body.mapmode main{padding-top:8px;padding-bottom:0}
 body.mapmode #t-carte .pan.on{display:flex;flex-direction:column;height:calc(100dvh - var(--toph,64px) - var(--nav) - env(safe-area-inset-bottom) - 8px);overflow:hidden}
@@ -626,6 +631,15 @@ details.more>summary::-webkit-details-marker{display:none}
       </ol>
     </div>
     <div class="card">
+      <h3>Quelle équipe contre… ?</h3>
+      <p class="mut">Choisis l'adversaire et ton niveau : l'appli calcule les Pals capturables les plus adaptés (bon élément, meilleure attaque, pas faibles contre lui).</p>
+      <div class="row sp" style="gap:8px;flex-wrap:wrap;display:flex;align-items:center">
+        <select id="foeSel" style="flex:1;min-width:180px"></select>
+        <label class="mut" style="display:flex;align-items:center;gap:6px">Ton niv. <input id="foeLvl" type="number" min="1" max="80" style="width:64px"></label>
+      </div>
+      <div id="foeOut" class="sp"></div>
+    </div>
+    <div class="card">
       <h3>Rendre un Pal plus fort : les 6 leviers</h3>
       <p class="mut">Dans l'ordre où les faire. Tout se cumule.</p>
       <div class="scroll"><table class="tbl sp">
@@ -640,22 +654,45 @@ details.more>summary::-webkit-details-marker{display:none}
       <p class="mut sp">Monte d'abord <b>3 à 5 Pals de combat</b>, pas toute ta Palbox.</p>
     </div>
     <div class="card">
-      <h3>Les meilleurs passifs de combat</h3>
-      <div class="scroll"><table class="tbl sp">
-        <tr><th>Passif</th><th>Effet</th><th>Où l'avoir</th></tr>
-        <tr><td><b>Colère Divine</b> 🌈</td><td>Attaque +30 %, Défense +5 %</td><td>Implant du recycleur (unique)</td></tr>
-        <tr><td><b>Légende</b> 🌈</td><td>Attaque +20 %, Défense +20 %, Vitesse +20 %</td><td>Élevage seulement</td></tr>
-        <tr><td><b>Chanceux</b> 🌈</td><td>Attaque +15 %, Défense +15 %</td><td>Pals chanceux, élevage</td></tr>
-        <tr><td><b>Lame du Jugement</b> 🌳</td><td>Attaque +50 %, Défense −30 %</td><td>Implant du recycleur</td></tr>
-        <tr><td><b>Dieu de la Destruction</b> 🌳</td><td>Attaque +40 %, Défense +20 %, PV −50 %</td><td>Implant du recycleur</td></tr>
-        <tr><td><b>Empereur / Seigneur</b> de l'élément</td><td>Dégâts de cet élément +30 %</td><td>Élevage (ex. Empereur Glacial pour un Pal Glace)</td></tr>
-        <tr><td><b>Féroce</b></td><td>Attaque +20 %</td><td>Élevage</td></tr>
-        <tr><td><b>Corps Robuste</b></td><td>Défense +20 %, ne vacille pas</td><td>Implant permanent (officier de prime)</td></tr>
-        <tr><td><b>Sérénité</b></td><td>Recharge −30 %, Attaque +10 %</td><td>Implant permanent (arène)</td></tr>
-        <tr><td><b>Impulsif</b></td><td>Attaque +30 % (travail −50 %)</td><td>Implant permanent (officier de prime)</td></tr>
+      <h3>Les meilleurs passifs</h3>
+      <p class="mut">Touche l'onglet Pals → Passifs pour la liste complète. Où les avoir : <b>perm.</b> = implant permanent (arène / officier de prime), <b>unique</b> = implant du recycleur de reliques, <b>élevage</b> = transmis par les parents.</p>
+      <h3 class="sp">⚔️ Combat</h3>
+      <div class="scroll"><table class="tbl pvt">
+        <tr><td><span data-pas="Demon God"></span></td><td>Attaque +30 %, Défense +5 %<div class="mut">unique</div></td></tr>
+        <tr><td><span data-pas="Legend"></span></td><td>Attaque, Défense, Vitesse +20 %<div class="mut">élevage seulement</div></td></tr>
+        <tr><td><span data-pas="Lucky"></span></td><td>Attaque, Défense +15 %<div class="mut">Pals chanceux, élevage</div></td></tr>
+        <tr><td><span data-pas="Twin-Edged Holy Blade"></span></td><td>Attaque +50 %, Défense −30 %<div class="mut">unique</div></td></tr>
+        <tr><td><span data-pas="God of Destruction"></span></td><td>Attaque +40 %, Défense +20 %, PV −50 %<div class="mut">unique</div></td></tr>
+        <tr><td><span data-pas="Ice Emperor"></span></td><td>Dégâts Glace +30 % (un « Empereur / Seigneur » existe pour chaque élément)<div class="mut">élevage</div></td></tr>
+        <tr><td><span data-pas="Musclehead"></span></td><td>Attaque +30 %, travail −50 %<div class="mut">perm.</div></td></tr>
+        <tr><td><span data-pas="Ferocious"></span></td><td>Attaque +20 %<div class="mut">élevage</div></td></tr>
+        <tr><td><span data-pas="Burly Body"></span></td><td>Défense +20 %, ne vacille pas<div class="mut">perm.</div></td></tr>
+        <tr><td><span data-pas="Serenity"></span></td><td>Recharge −30 %, Attaque +10 %<div class="mut">perm.</div></td></tr>
       </table></div>
-      <p class="sp"><b>Build simple à viser :</b> Colère Divine ou Impulsif + Féroce + Empereur de son élément + Corps Robuste. <b>Pour toi</b>, un Pal de l'équipe avec <b>Chef d'Assaut</b> (+10 % d'attaque du joueur) et un avec <b>Stratège de Forteresse</b> (+10 % de défense du joueur), tous deux implants permanents.</p>
-      <p class="mut">🌈 arc-en-ciel · 🌳 Arbre-Monde. Implants permanents : réutilisables à l'infini. Effets : données du jeu.</p>
+      <p class="sp"><b>Build simple à viser :</b> Colère Divine (ou Impulsif) + Féroce + l'Empereur de son élément + Corps Robuste.</p>
+      <h3 class="sp">🧍 Pour toi (sur un Pal de l'équipe)</h3>
+      <div class="scroll"><table class="tbl pvt">
+        <tr><td><span data-pas="Vanguard"></span></td><td>Ton attaque +10 %<div class="mut">perm.</div></td></tr>
+        <tr><td><span data-pas="Stronghold Strategist"></span></td><td>Ta défense +10 %<div class="mut">perm.</div></td></tr>
+        <tr><td><span data-pas="Healing Coach"></span></td><td>Tes PV remontent +5 %<div class="mut">perm.</div></td></tr>
+      </table></div>
+      <h3 class="sp">🐉 Monture</h3>
+      <div class="scroll"><table class="tbl pvt">
+        <tr><td><span data-pas="Dimensional Leap"></span></td><td>Vitesse +50 % (faim +15 %)<div class="mut">unique</div></td></tr>
+        <tr><td><span data-pas="Swift"></span></td><td>Vitesse +30 %<div class="mut">unique</div></td></tr>
+        <tr><td><span data-pas="Runner"></span></td><td>Vitesse +20 %<div class="mut">perm.</div></td></tr>
+        <tr><td><span data-pas="Eternal Engine"></span></td><td>Endurance +75 %<div class="mut">unique</div></td></tr>
+        <tr><td><span data-pas="Infinite Stamina"></span></td><td>Endurance +50 %<div class="mut">perm.</div></td></tr>
+      </table></div>
+      <h3 class="sp">🔨 Base</h3>
+      <div class="scroll"><table class="tbl pvt">
+        <tr><td><span data-pas="Demon’s Hand"></span></td><td>Travail +90 %, MEN −15 %<div class="mut">unique</div></td></tr>
+        <tr><td><span data-pas="Remarkable Craftsmanship"></span></td><td>Travail +75 %<div class="mut">unique</div></td></tr>
+        <tr><td><span data-pas="Artisan"></span></td><td>Travail +50 %<div class="mut">perm.</div></td></tr>
+        <tr><td><span data-pas="Heart of the Immovable King"></span></td><td>MEN baisse 20 % moins vite<div class="mut">unique</div></td></tr>
+        <tr><td><span data-pas="Workaholic"></span></td><td>MEN baisse 15 % moins vite<div class="mut">élevage</div></td></tr>
+      </table></div>
+      <p class="mut sp">Effets : données du jeu.</p>
     </div>
     <div class="card">
       <h3>Ton personnage</h3>
@@ -918,7 +955,7 @@ details.more>summary::-webkit-details-marker{display:none}
 
 </main>
 
-<footer>Guide Palworld 1.0 · v31 · données version 1.0.2</footer>
+<footer>Guide Palworld 1.0 · v32 · données version 1.0.2</footer>
 
 <nav class="bnav" id="bnav">
   <button data-t="accueil"><img class="ic" src="nav-accueil.png" alt="">Accueil</button>
@@ -965,7 +1002,7 @@ details.more>summary::-webkit-details-marker{display:none}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "31";
+  var APP_VERSION = "32";
   var KEY = "pwguide_v1";
   var TABS = {accueil:"Accueil", pals:"Pals", carte:"Carte", guide:"Guide"};
 
@@ -1039,6 +1076,7 @@ details.more>summary::-webkit-details-marker{display:none}
     $("tp").classList.add("on"); $("tpBody").scrollTop = 0; curTopic = k;
     if(k === "elevage") renderUseful();
     if(k === "base") renderBestWork();
+    if(k === "opti") renderOpti();
   }
   function hideTopicUI(){
     var t = $("tpBody").querySelector(".topic");
@@ -1306,7 +1344,7 @@ details.more>summary::-webkit-details-marker{display:none}
     D.brs.forEach(function(s){ REV[s[4]].push([s[0], s[2], s[1], s[3]]); });
     return REV;
   }
-  function cost(i){ var p = D.pals[i]; var m = p.slv ? p.slv[0] : 999; if(p.al) p.al.forEach(function(x){ m = Math.min(m, x[0]); }); return m < 999 ? m : (p.note ? 60 : 90); }
+  function cost(i){ var p = D.pals[i]; var m = p.slv ? p.slv[0] : 999; if(p.al) p.al.forEach(function(x){ m = Math.min(m, x[0]); }); if(m < 999) return m; var nv = p.note && /niv\. (\d+)/.exec(p.note); return nv ? +nv[1] : (p.note ? (/Arbre-Monde/.test(p.note) ? 74 : 60) : 90); }
   function easy(pairs){ return pairs.slice().sort(function(a, b){ return (Math.max(cost(a[0]), cost(a[1])) - Math.max(cost(b[0]), cost(b[1]))) || (cost(a[0]) + cost(a[1]) - cost(b[0]) - cost(b[1])); }); }
   function pimg(p, cls){
     var src = "ic/p/" + p.c + ".webp";
@@ -1326,6 +1364,51 @@ details.more>summary::-webkit-details-marker{display:none}
     if(p.note) return p.note;
     if(p.al) return "Alpha niv. " + p.al[0][0];
     return "Élevage ou lieu non documenté ici";
+  }
+  var FOES = BOSS.filter(function(b){ return b.el.length; }).map(function(b){ return {n:"Tour : " + b.n, el:b.el, lv:+b.lv}; }).concat([
+    {n:"Raid : Bellanoir", el:["dark"], lv:30},
+    {n:"Raid : Bellanoir Libero", el:["dark"], lv:50, note:"2ᵉ phase Glace : garde aussi un Pal Feu."},
+    {n:"Raid : Blazamut Ryu", el:["dragon","fire"], lv:55, note:"2ᵉ phase Électrik : garde aussi un Pal Sol."},
+    {n:"Raid : Xenolord", el:["dark","dragon"], lv:60},
+    {n:"Raid : Hartalis", el:["water","grass"], lv:65, note:"2ᵉ phase Neutre : garde aussi un Pal Ténèbres."}
+  ]);
+  function mult(a, d){ return STRONG[a].indexOf(d) !== -1 ? 2 : (STRONG[d] && STRONG[d].indexOf(a) !== -1 ? 0.5 : 1); }
+  function renderFoe(){
+    var f = FOES[+$("foeSel").value] || FOES[0], lv = Math.max(1, Math.min(80, +$("foeLvl").value || state.lvl || 1));
+    var res = [];
+    D.pals.forEach(function(p, i){
+      if(!p.s || cost(i) > lv) return;
+      var off = 0; p.e.forEach(function(e){ var m = 1; f.el.forEach(function(d){ m *= mult(e, d); }); off = Math.max(off, m); });
+      if(off < 2) return;
+      var take = 0; f.el.forEach(function(a){ var m = 1; p.e.forEach(function(d){ m *= mult(a, d); }); take = Math.max(take, m); });
+      var sc = (p.s[1] + p.s[2] * 0.5 + p.s[0] * 0.3) * off * (take >= 2 ? 0.7 : take < 1 ? 1.15 : 1);
+      res.push([sc, i, take]);
+    });
+    res.sort(function(a, b){ return b[0] - a[0]; });
+    var h = '<p>Adversaire : ' + f.el.map(tag).join("") + ' niv. ' + f.lv + (lv < f.lv ? ' <b style="color:var(--warn)">— tu es en dessous de son niveau</b>' : '') + '</p>';
+    if(f.note) h += '<p class="mut">' + esc(f.note) + '</p>';
+    if(!res.length) h += '<p class="mut">Aucun Pal adapté capturable à ton niveau : monte encore un peu.</p>';
+    res.slice(0, 8).forEach(function(r){
+      var p = D.pals[r[1]];
+      h += '<div class="fo">' + pimg(p) + '<div style="flex:1;min-width:0">' + palLink(r[1]) + ' ' + p.e.map(tag).join("") + '<div class="mut" style="font-size:12px">Attaque ' + p.s[1] + ' · Défense ' + p.s[2] + ' · dès niv. ' + cost(r[1]) + (r[2] >= 2 ? ' · ⚠️ prend cher aussi' : r[2] < 1 ? ' · résiste à ses attaques' : '') + '</div></div></div>';
+    });
+    $("foeOut").innerHTML = h + '<p class="mut sp">Classement sur les stats de base de l\'espèce, parmi les Pals capturables à ton niveau. Ensuite, monte-les avec les leviers ci-dessous.</p>';
+  }
+  function renderOpti(){
+    loadData().then(function(){
+      document.querySelectorAll("#tp [data-pas]").forEach(function(el){
+        var n = el.getAttribute("data-pas"), x = D.pas.filter(function(q){ return q.n === n; })[0];
+        if(x) el.innerHTML = pasPlate(x); else el.textContent = n;
+      });
+      var sel = $("foeSel");
+      if(sel && !sel.options.length){
+        FOES.forEach(function(f, i){ var o = document.createElement("option"); o.value = i; o.textContent = f.n + " (niv. " + f.lv + ")"; sel.appendChild(o); });
+        $("foeLvl").value = state.lvl || 1;
+        sel.addEventListener("change", renderFoe);
+        $("foeLvl").addEventListener("input", function(){ var v = +this.value; if(v >= 1 && v <= 80){ state.lvl = v; save(); } renderFoe(); });
+      }
+      if(sel) renderFoe();
+    });
   }
   function renderBestWork(){
     loadData().then(function(){
