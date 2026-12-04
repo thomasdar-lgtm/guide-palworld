@@ -128,6 +128,9 @@ mark{background:var(--hl);color:inherit;border-radius:3px}
 .up{position:fixed;right:14px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 14px);z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;cursor:pointer;display:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .up.on{display:block}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 16px 20px}
+html,body{overscroll-behavior-y:none}
+#updBtn{margin-top:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+#updBtn:disabled{opacity:.6}
 /* Paldex */
 .dx{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px;cursor:pointer;width:100%;text-align:left}
 .dx .im,.big .im{flex:0 0 48px;width:48px;height:48px;border-radius:12px;background:var(--card2);display:grid;place-items:center;overflow:hidden;font-weight:800;color:var(--mut)}
@@ -1150,7 +1153,7 @@ details.more>summary::-webkit-details-marker{display:none}
 
 </main>
 
-<footer>Guide Palworld 1.0 · v36 · données version 1.0.2</footer>
+<footer>Guide Palworld 1.0 · v37 · données version 1.0.2<br><button id="updBtn" type="button">🔄 Rechercher une mise à jour (v37)</button></footer>
 
 <nav class="bnav" id="bnav">
   <button data-t="accueil"><img class="ic" src="nav-accueil.png" alt="">Accueil</button>
@@ -1197,7 +1200,7 @@ details.more>summary::-webkit-details-marker{display:none}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "36";
+  var APP_VERSION = "37";
   var KEY = "pwguide_v1";
   var TABS = {accueil:"Accueil", pals:"Pals", carte:"Carte", guide:"Guide"};
 
@@ -2669,16 +2672,30 @@ details.more>summary::-webkit-details-marker{display:none}
   go(state.tab || "accueil");
   navLock = false; replaceNav();
   document.documentElement.setAttribute("data-version", APP_VERSION);
-  /* Mise à jour automatique */
+  /* Mise à jour automatique + bouton */
+  var swReg = null, hadCtrlRef = function(){};
+  $("updBtn").addEventListener("click", function(){
+    var b = this; b.disabled = true; b.textContent = "⏳ Vérification…";
+    var done = function(msg){ b.disabled = false; b.textContent = "🔄 Rechercher une mise à jour (v" + APP_VERSION + ")"; if(msg) toast(msg); };
+    fetch("sw.js?t=" + Date.now(), {cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){
+      var m = t.match(/CACHE_VERSION = "(\d+)"/), v = m ? m[1] : APP_VERSION;
+      if(v === APP_VERSION){ done("✅ Tu as la dernière version (v" + APP_VERSION + ")"); return; }
+      b.textContent = "⬇️ Installation de la v" + v + "…"; hadCtrlRef();
+      var go = function(){ location.reload(); };
+      if(swReg) swReg.update().then(function(){ setTimeout(go, 4000); }).catch(go); else go();
+    }).catch(function(){ done("📵 Pas de connexion : réessaie plus tard"); });
+  });
   if(state.ver && state.ver !== APP_VERSION) setTimeout(function(){ toast("✅ Mis à jour en v" + APP_VERSION); }, 400);
   state.ver = APP_VERSION; save();
   if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){
     var hadCtrl = !!navigator.serviceWorker.controller, reloading = false;
+    hadCtrlRef = function(){ hadCtrl = true; };
     navigator.serviceWorker.addEventListener("controllerchange", function(){
       if(!hadCtrl || reloading) return;
       reloading = true; location.reload();
     });
     navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(function(reg){
+      swReg = reg;
       function check(){ reg.update().catch(function(){}); }
       document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") check(); });
       setInterval(check, 30 * 60 * 1000);
