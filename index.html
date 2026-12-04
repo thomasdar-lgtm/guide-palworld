@@ -317,6 +317,7 @@ details.more>summary::-webkit-details-marker{display:none}
   <div class="pan" data-p="Passifs">
     <input class="inp" id="pasQ" type="search" placeholder="Nom ou effet (ex. vitesse, travail)…" autocomplete="off">
     <div class="filters" id="pasF"></div>
+    <div class="filters" id="pasW" style="display:none"></div>
     <div class="cnt" id="pasN"></div>
     <div id="pasList"><p class="mut">Chargement…</p></div>
   </div>
@@ -591,7 +592,7 @@ details.more>summary::-webkit-details-marker{display:none}
         <li><img class="gic" alt="" src="ic/i/bed.webp"> <b>Un lit par Pal</b>, accessible.</li>
         <li><b>Mangeoire toujours pleine</b>, sur un sol plat ; un plat qui rend de la SAN en première case.</li>
         <li><b>Sources chaudes</b> pour remonter la SAN, assez pour toute la base.</li>
-        <li><img class="gic" alt="" src="ic/i/clinic.webp"> <b>Clinique</b> (tech 24) avec un Pal Médecine : moins de SAN perdue, moins de maladies. <b>Clinique antique</b> (tech 73) : la meilleure.</li>
+        <li><img class="gic" alt="" src="ic/i/clinic.webp"> <b>Clinique</b> (tech 24) avec un Pal Pharmacie : moins de SAN perdue, moins de maladies. <b>Clinique antique</b> (tech 73) : la meilleure.</li>
         <li>Coupe le mode « travail intensif » du poste de surveillance quand il n'est plus utile.</li>
       </ul>
       <p class="mut">Remèdes, clinique et lits : données du jeu. Effets et prix : guides 1.0. Noms français : guides français (Millenium, Dexerto).</p>
@@ -1012,7 +1013,7 @@ details.more>summary::-webkit-details-marker{display:none}
     <div class="card">
       <h3>Recycleur de reliques antique</h3>
       <ul class="l">
-        <li>Tech niv. <b>74</b>. Électricité + un Pal Artisanat dessus.</li>
+        <li>Tech niv. <b>74</b>. Électricité + un Pal Travaux manuels dessus.</li>
         <li>On y met les <b>reliques antiques</b> de l'Arbre-Monde (5 qualités, de la plus commune à la plus rare). L'<b>Eau sacrée de l’Arbre-Monde</b> en option accélère le travail.</li>
         <li>Rend toujours de la Paloxite et du Bois mystique, avec une chance de Noyaux d'une civilisation antique, d'Éclats, de plans, de Fruits de compétence et d'implants uniques.</li>
         <li>Plus la relique est rare, plus les chances d'implant montent : garde les plus rares.</li>
@@ -1129,15 +1130,17 @@ details.more>summary::-webkit-details-marker{display:none}
       <h3>Lexique FR ↔ EN</h3>
       <p class="mut" style="margin-bottom:8px">Utile pour chercher sur les wikis et vidéos en anglais.</p>
       <table class="tbl">
-        <tr><td>Artisanat</td><td class="mut">Handiwork</td></tr>
-        <tr><td>Allumage</td><td class="mut">Kindling</td></tr>
+        <tr><td>Travaux manuels</td><td class="mut">Handiwork</td></tr>
+        <tr><td>Allumage de feu</td><td class="mut">Kindling</td></tr>
         <tr><td>Arrosage</td><td class="mut">Watering</td></tr>
-        <tr><td>Plantation / Récolte</td><td class="mut">Planting / Gathering</td></tr>
-        <tr><td>Bûcheronnage / Minage</td><td class="mut">Lumbering / Mining</td></tr>
-        <tr><td>Électricité / Refroidissement</td><td class="mut">Generating Electricity / Cooling</td></tr>
-        <tr><td>Transport / Médecine</td><td class="mut">Transporting / Medicine Production</td></tr>
+        <tr><td>Semence / Collecte</td><td class="mut">Planting / Gathering</td></tr>
+        <tr><td>Abattage / Extraction</td><td class="mut">Lumbering / Mining</td></tr>
+        <tr><td>Génération d'énergie / Réfrigération</td><td class="mut">Generating Electricity / Cooling</td></tr>
+        <tr><td>Transport / Pharmacie</td><td class="mut">Transporting / Medicine Production</td></tr>
+        <tr><td>Ferme</td><td class="mut">Farming</td></tr>
         <tr><td>Élevage</td><td class="mut">Breeding Farm</td></tr>
-        <tr><td>Condenseur d'essence</td><td class="mut">Pal Essence Condenser</td></tr>
+        <tr><td>Exploitation</td><td class="mut">Ranch</td></tr>
+        <tr><td>Capsule d’essence de Pal</td><td class="mut">Pal Essence Condenser</td></tr>
         <tr><td>Statue de puissance</td><td class="mut">Statue of Power</td></tr>
         <tr><td>Poste de surveillance</td><td class="mut">Monitoring Stand</td></tr>
         <tr><td>Arbre-Monde</td><td class="mut">World Tree</td></tr>
@@ -1146,14 +1149,14 @@ details.more>summary::-webkit-details-marker{display:none}
     </div>
     <div class="card">
       <h3>Légende des icônes</h3>
-      <p>⚔️ combat · <img class="gic" alt="" src="ic/w/Handiwork.webp"> base · <img class="gic" alt="" src="ic/i/saddle.webp"> monture · <img class="gic" alt="" src="ic/w/Farming.webp"> ranch</p>
+      <p>⚔️ combat · <img class="gic" alt="" src="ic/w/Handiwork.webp"> base · <img class="gic" alt="" src="ic/i/saddle.webp"> monture · <img class="gic" alt="" src="ic/w/Farming.webp"> ferme</p>
     </div>
 </section>
 </div>
 
 </main>
 
-<footer>Guide Palworld 1.0 · v37 · données version 1.0.2<br><button id="updBtn" type="button">🔄 Rechercher une mise à jour (v37)</button></footer>
+<footer>Guide Palworld 1.0 · v38 · données version 1.0.2<br><button id="updBtn" type="button">🔄 Rechercher une mise à jour (v38)</button></footer>
 
 <nav class="bnav" id="bnav">
   <button data-t="accueil"><img class="ic" src="nav-accueil.png" alt="">Accueil</button>
@@ -1200,7 +1203,7 @@ details.more>summary::-webkit-details-marker{display:none}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "37";
+  var APP_VERSION = "38";
   var KEY = "pwguide_v1";
   var TABS = {accueil:"Accueil", pals:"Pals", carte:"Carte", guide:"Guide"};
 
@@ -1377,7 +1380,7 @@ details.more>summary::-webkit-details-marker{display:none}
     ["s2", "Boîte à Pals (Palbox)", "Plaine près de la tour Rayne (≈ 90, -436) : bois, pierre, minerai."],
     ["s3", "Lits + Mangeoire + coffres", "Sans nourriture, les Pals arrêtent de travailler."],
     ["s4", "Capturer 5 de chaque espèce", "La meilleure source d'XP du jeu."],
-    ["s5", "Scierie + Carrière + Ranch", "Bois et pierre automatiques. Chikipi au ranch (œufs)."],
+    ["s5", "Scierie + Carrière + Exploitation", "Bois et pierre automatiques. Chikipi au ranch (œufs)."],
     ["s6", "Première monture", "Direhowl (selle 9), Nitewing (15), Surfent (16)."],
     ["s7", "Fournaise → lingots", "Un Pal Feu (Foxparks) dessus. Les lingots débloquent les vraies armes."],
     ["s8", "Effigies Relaxaurus + Lifmunk", "À offrir à la Statue de puissance : XP et capture."],
@@ -1386,37 +1389,37 @@ details.more>summary::-webkit-details-marker{display:none}
 
   /* r: c=combat b=base m=monture r=ranch · s: 1 début 2 milieu 3 fin */
   var PALS = [
-    ["Lamball",["neutral"],"br",1,"Artisanat, transport ; laine au ranch"],
-    ["Cattiva",["neutral"],"b",1,"Artisanat, minage, transport, récolte"],
-    ["Chikipi",["neutral"],"br",1,"Récolte ; œufs au ranch"],
-    ["Foxparks",["fire"],"cb",1,"Allumage ; lance-flammes tenu en main"],
-    ["Pengullet",["water","ice"],"b",1,"Arrosage, refroidissement, artisanat, transport"],
-    ["Tanzee",["grass"],"b",1,"Plantation, bûcheronnage, artisanat, récolte"],
-    ["Lifmunk",["grass"],"b",1,"Plantation, médecine, artisanat, bûcheronnage"],
-    ["Sparkit",["elec"],"b",1,"Électricité, artisanat, transport"],
-    ["Depresso",["dark"],"b",1,"Minage, artisanat, transport"],
-    ["Tombat",["dark"],"b",1,"Minage"],
-    ["Gumoss",["grass"],"b",1,"Plantation"],
-    ["Rushoar",["ground"],"cb",1,"Minage ; bon contre Zoe"],
-    ["Fuddler",["ground"],"cb",1,"Minage, artisanat ; bon contre Zoe"],
-    ["Vixy",["neutral"],"r",1,"Ranch : sphères, flèches, pièces"],
+    ["Lamball",["neutral"],"br",1,"Travaux manuels, transport ; laine au ranch"],
+    ["Cattiva",["neutral"],"b",1,"Travaux manuels, extraction, transport, collecte"],
+    ["Chikipi",["neutral"],"br",1,"Collecte ; œufs au ranch"],
+    ["Foxparks",["fire"],"cb",1,"Allumage de feu ; lance-flammes tenu en main"],
+    ["Pengullet",["water","ice"],"b",1,"Arrosage, réfrigération, travaux manuels, transport"],
+    ["Tanzee",["grass"],"b",1,"Semence, abattage, travaux manuels, collecte"],
+    ["Lifmunk",["grass"],"b",1,"Semence, pharmacie, travaux manuels, abattage"],
+    ["Sparkit",["elec"],"b",1,"Génération d'énergie, travaux manuels, transport"],
+    ["Depresso",["dark"],"b",1,"Extraction, travaux manuels, transport"],
+    ["Tombat",["dark"],"b",1,"Extraction"],
+    ["Gumoss",["grass"],"b",1,"Semence"],
+    ["Rushoar",["ground"],"cb",1,"Extraction ; bon contre Zoe"],
+    ["Fuddler",["ground"],"cb",1,"Extraction, travaux manuels ; bon contre Zoe"],
+    ["Vixy",["neutral"],"r",1,"Exploitation : sphères, flèches, pièces"],
     ["Direhowl",["neutral"],"cm",1,"Monture au sol (selle 9)"],
     ["Surfent",["water"],"mr",1,"Monture aquatique (selle 16) ; cuir au ranch"],
     ["Nitewing",["neutral"],"m",1,"Première monture volante (selle 15)"],
     ["Nox",["dark"],"c",1,"Détecte les effigies proches"],
     ["Mozzarina",["neutral"],"r",2,"Lait au ranch"],
-    ["Beegarde",["grass"],"br",2,"Plantation ; miel au ranch"],
-    ["Penking",["water","ice"],"cb",2,"Arrosage, refroidissement, minage, artisanat"],
-    ["Bushi",["fire"],"cb",2,"Allumage, bûcheronnage"],
-    ["Anubis",["ground"],"cb",2,"Artisanat 6, minage 6, transport 4"],
-    ["Arsox",["fire"],"cb",2,"Allumage ; bon contre Lily"],
-    ["Incineram",["fire","dark"],"cb",2,"Allumage, minage"],
-    ["Digtoise",["ground"],"b",2,"Minage"],
-    ["Eikthyrdeer",["neutral"],"bm",2,"Bûcheronnage ; monture"],
-    ["Broncherry",["grass"],"b",2,"Plantation (spécialiste)"],
-    ["Mossanda",["grass"],"cb",2,"Plantation, artisanat, transport"],
-    ["Grizzbolt",["elec"],"cb",2,"Électricité, artisanat, transport"],
-    ["Chillet",["ice","dragon"],"b",2,"Refroidissement, récolte"],
+    ["Beegarde",["grass"],"br",2,"Semence ; miel au ranch"],
+    ["Penking",["water","ice"],"cb",2,"Arrosage, réfrigération, extraction, travaux manuels"],
+    ["Bushi",["fire"],"cb",2,"Allumage de feu, abattage"],
+    ["Anubis",["ground"],"cb",2,"Travaux manuels 6, extraction 6, transport 4"],
+    ["Arsox",["fire"],"cb",2,"Allumage de feu ; bon contre Lily"],
+    ["Incineram",["fire","dark"],"cb",2,"Allumage de feu, extraction"],
+    ["Digtoise",["ground"],"b",2,"Extraction"],
+    ["Eikthyrdeer",["neutral"],"bm",2,"Abattage ; monture"],
+    ["Broncherry",["grass"],"b",2,"Semence (spécialiste)"],
+    ["Mossanda",["grass"],"cb",2,"Semence, travaux manuels, transport"],
+    ["Grizzbolt",["elec"],"cb",2,"Génération d'énergie, travaux manuels, transport"],
+    ["Chillet",["ice","dragon"],"b",2,"Réfrigération, collecte"],
     ["Vanwyrm",["fire","dark"],"cm",2,"Monture volante (selle 21)"],
     ["Azurobe",["water","dragon"],"cbm",2,"Arrosage ; monture eau (selle 24)"],
     ["Wumpo",["ice"],"b",2,"Transport 6 + bonus transport à toute la base"],
@@ -1424,28 +1427,28 @@ details.more>summary::-webkit-details-marker{display:none}
     ["Fenglope",["neutral"],"m",2,"Monture au sol, gros saut"],
     ["Faleris",["fire"],"cbm",2,"Monture volante (selle 60), Arbre-Monde"],
     ["Jormuntide",["dragon","water"],"cbm",2,"Arrosage 7 ; monture eau (selle 40)"],
-    ["Jormuntide Ignis",["dragon","fire"],"cb",2,"Allumage 7"],
-    ["Astegon",["dragon","dark"],"cbm",3,"Minage ; contre Victor et Saya"],
+    ["Jormuntide Ignis",["dragon","fire"],"cb",2,"Allumage de feu 7"],
+    ["Astegon",["dragon","dark"],"cbm",3,"Extraction ; contre Victor et Saya"],
     ["Shadowbeak",["dark"],"cm",3,"Combat ; monture volante (selle 47)"],
     ["Frostallion",["ice"],"cm",3,"Légendaire ; monture volante (selle 62)"],
-    ["Frostallion Noct",["dark"],"cbm",3,"Récolte 7, travaille la nuit"],
-    ["Jetragon",["dragon"],"cbm",3,"Récolte 8 ; la monture la plus rapide"],
-    ["Orserk",["dragon","elec"],"cb",3,"Électricité 8"],
-    ["Blazamut",["fire"],"cb",3,"Minage 7, allumage 6"],
-    ["Lyleen",["grass"],"cb",3,"Plantation 7, récolte 6, artisanat 5, médecine 5"],
+    ["Frostallion Noct",["dark"],"cbm",3,"Collecte 7, travaille la nuit"],
+    ["Jetragon",["dragon"],"cbm",3,"Collecte 8 ; la monture la plus rapide"],
+    ["Orserk",["dragon","elec"],"cb",3,"Génération d'énergie 8"],
+    ["Blazamut",["fire"],"cb",3,"Extraction 7, allumage 6"],
+    ["Lyleen",["grass"],"cb",3,"Semence 7, collecte 6, travaux manuels 5, pharmacie 5"],
     ["Necromus",["dark"],"cm",3,"Monture au sol, double saut"],
     ["Paladius",["neutral"],"cm",3,"Monture au sol, triple saut"],
     ["Neptilius",["water"],"cm",3,"Monture aquatique la plus rapide"],
-    ["Knocklem Ignis",["fire"],"b",3,"Minage 7, transport 7"],
-    ["Solenne",["dark","neutral"],"b",3,"Artisanat 8, travaille la nuit"],
-    ["Renjishi",["fire"],"cb",3,"Allumage 8, artisanat 6"],
+    ["Knocklem Ignis",["fire"],"b",3,"Extraction 7, transport 7"],
+    ["Solenne",["dark","neutral"],"b",3,"Travaux manuels 8, travaille la nuit"],
+    ["Renjishi",["fire"],"cb",3,"Allumage de feu 8, travaux manuels 6"],
     ["Shaolong",["dragon","water"],"b",3,"Arrosage 8"],
-    ["Dandilord",["grass","dark"],"b",3,"Plantation 8, artisanat 6, médecine 6"],
-    ["Aegidron",["dragon","ground"],"cb",3,"Minage 8"],
-    ["Silvance",["grass"],"b",3,"Médecine 8, plantation 6"],
-    ["Celesdir Noct",["dark"],"b",3,"Bûcheronnage 8, travaille la nuit"],
-    ["Bastigor",["ice"],"b",3,"Refroidissement 8"],
-    ["Selyne",["dark","neutral"],"cbm",3,"Artisanat 7, médecine 6 ; monture volante"],
+    ["Dandilord",["grass","dark"],"b",3,"Semence 8, travaux manuels 6, pharmacie 6"],
+    ["Aegidron",["dragon","ground"],"cb",3,"Extraction 8"],
+    ["Silvance",["grass"],"b",3,"Pharmacie 8, semence 6"],
+    ["Celesdir Noct",["dark"],"b",3,"Abattage 8, travaille la nuit"],
+    ["Bastigor",["ice"],"b",3,"Réfrigération 8"],
+    ["Selyne",["dark","neutral"],"cbm",3,"Travaux manuels 7, pharmacie 6 ; monture volante"],
     ["Panthalus",["water"],"cbm",3,"Clé de l'Arbre-Monde"]
   ];
   var ROLE_IC = {c:"⚔️", b:"🔨", m:"🐎", r:"🐄"};
@@ -1512,9 +1515,9 @@ details.more>summary::-webkit-details-marker{display:none}
 
   /* ---------- Données complètes (Paldex, reproduction, passifs) ---------- */
   var D = null, NP = 0, REV = null, BYN = {}, loadingD = null;
-  var WORK = [["Kindling","🔥","Allumage"],["Watering","💧","Arrosage"],["Planting","🌱","Plantation"],["GenerateElectricity","⚡","Électricité"],
-    ["Handiwork","🔨","Artisanat"],["Gathering","🧺","Récolte"],["Lumbering","🪓","Bûcheronnage"],["Mining","⛏️","Minage"],
-    ["MedicineProduction","💊","Médecine"],["Cooling","❄️","Refroidissement"],["Transporting","📦","Transport"],["Farming","🐄","Ranch"]];
+  var WORK = [["Kindling","🔥","Allumage de feu"],["Watering","💧","Arrosage"],["Planting","🌱","Semence"],["GenerateElectricity","⚡","Génération d'énergie"],
+    ["Handiwork","🔨","Travaux manuels"],["Gathering","🧺","Collecte"],["Lumbering","🪓","Abattage"],["Mining","⛏️","Extraction"],
+    ["MedicineProduction","💊","Pharmacie"],["Cooling","❄️","Réfrigération"],["Transporting","📦","Transport"],["Farming","🐄","Ferme"]];
   var WK = {}; WORK.forEach(function(w){ WK[w[0]] = w; });
   var TIPS = {}; PALS.forEach(function(p){ TIPS[p[0]] = p[4]; });
   function loadData(){
@@ -1618,7 +1621,7 @@ details.more>summary::-webkit-details-marker{display:none}
       var h = '<table class="tbl"><tr><th>Métier</th><th>Début</th><th>Milieu</th><th>Fin</th></tr>';
       WORK.forEach(function(w){
         if(w[0] === "Farming") return;
-        h += '<tr><td style="white-space:nowrap">' + wkIcon(w) + ' <b>' + ({Refroidissement:"Refroid.", "Bûcheronnage":"Bûcheron.", "Électricité":"Électr."}[w[2]] || w[2]) + '</b></td>';
+        h += '<tr><td style="white-space:nowrap">' + wkIcon(w) + ' <b>' + ({"Allumage de feu":"Allumage", "Génération d'énergie":"Énergie", "Travaux manuels":"Trav. manuels", "Réfrigération":"Réfrig."}[w[2]] || w[2]) + '</b></td>';
         [15, 40, 999].forEach(function(cap){
           var c = [];
           D.pals.forEach(function(p, i){ if(p.w[w[0]] && cost(i) <= cap) c.push(i); });
@@ -1977,10 +1980,47 @@ details.more>summary::-webkit-details-marker{display:none}
   /* Passifs */
   var pasFilter = "all";
   var PASF = [["all","Tous"],["pos","▲ Bonus"],["neg","▼ Malus"],["combat","⚔️ Combat"],["work","[[w/Handiwork]] Travail"],["res","🛡️ Résistances"],["mut","[[egg/mut]] Mutation"],["tree","[[i/holywater]] Arbre-Monde"],["surg","🩺 Chirurgie"]];
+  var pasWork = "";
+  function pv(p, k){ return p.e && p.e[k] ? p.e[k] : 0; }
+  function pBadge(txt, good){ return '<span class="tag" style="font-weight:800;' + (good ? 'color:#2e9e57' : 'color:#d9534f') + '">' + txt + '</span>'; }
+  function pRow(p, badge){
+    return '<div class="card" style="padding:10px 14px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' + pasPlate(p) + badge + '</div><div class="mut sp" style="font-size:13px">' + esc(p.d).replace(/\n/g, " · ") + '</div></div>';
+  }
+  function renderPasWork(q){
+    var w = WK[pasWork], h = '';
+    var ok = function(p){ return !q || norm(p.f + " " + p.n + " " + p.d).indexOf(q) !== -1; };
+    var sp = [];
+    if(pasWork === "Farming") D.pas.forEach(function(p){ var r = pv(p, "WorkSuitabilityAddRank_MonsterFarm"); if(r && ok(p)) sp.push([p, pBadge("+" + r + " niv.", true), r]); });
+    if(pasWork === "Mining" || pasWork === "Lumbering") D.pas.forEach(function(p){ var v = p.et && p.et[pasWork === "Mining" ? "Mining" : "Logging"]; if(v && ok(p)) sp.push([p, pBadge("+" + v + " % pour toi", true), v]); });
+    if(pasWork === "Transporting") D.pas.forEach(function(p){ var v = pv(p, "MoveSpeed"); if(v && ok(p)) sp.push([p, pBadge((v > 0 ? "+" : "") + v + " % vitesse", v > 0), v]); });
+    sp.sort(function(a, b){ return b[2] - a[2]; });
+    var ws = D.pas.filter(function(p){ return pv(p, "CraftSpeed") && ok(p); }).sort(function(a, b){ return pv(b, "CraftSpeed") - pv(a, "CraftSpeed"); });
+    var en = D.pas.filter(function(p){ return (pv(p, "Sanity_Decrease") || pv(p, "FullStomatch_Decrease") || pv(p, "Nocturnal") !== 0 || (p.e && "Nocturnal" in p.e)) && ok(p); });
+    var enScore = function(p){ return -pv(p, "Sanity_Decrease") - pv(p, "FullStomatch_Decrease") + (p.e && "Nocturnal" in p.e ? 30 : 0); };
+    en.sort(function(a, b){ return enScore(b) - enScore(a); });
+    h += '<div class="card tip" style="padding:10px 14px"><b>' + wkIcon(w) + ' ' + esc(w[2]) + '</b><div class="sp" style="font-size:13px">Dans le jeu, la <b>vitesse de travail</b> d\'un passif s\'applique à <b>toutes</b> les capacités. ' + (sp.length ? 'Le premier bloc ne concerne que « ' + esc(w[2]) + ' ».' : 'Aucun passif n\'est propre à « ' + esc(w[2]) + ' » : le classement ci-dessous est le bon.') + '</div></div>';
+    if(sp.length){
+      var tt = {Farming:"Propre à la Ferme (niveau de capacité)", Mining:"Extraction du joueur (Pal dans ton équipe)", Lumbering:"Abattage du joueur (Pal dans ton équipe)", Transporting:"Vitesse de déplacement (trajets plus rapides, effet probable)"}[pasWork];
+      h += '<h3 class="sp">⭐ ' + tt + '</h3>' + sp.map(function(x){ return pRow(x[0], x[1]); }).join("");
+    }
+    h += '<h3 class="sp">⚙️ Vitesse de travail (du meilleur au pire)</h3>' + ws.map(function(p){ var v = pv(p, "CraftSpeed"); return pRow(p, pBadge((v > 0 ? "+" : "") + v + " %", v > 0)); }).join("");
+    h += '<h3 class="sp">🔋 Travaille plus longtemps</h3><p class="mut" style="font-size:13px">Moins de pauses : santé mentale et faim baissent moins vite, ou travail de nuit.</p>' + en.map(function(p){
+      var parts = [], a = pv(p, "Sanity_Decrease"), b = pv(p, "FullStomatch_Decrease");
+      if(a) parts.push((a < 0 ? "MEN −" : "MEN +") + Math.abs(a) + " %");
+      if(b) parts.push((b < 0 ? "faim −" : "faim +") + Math.abs(b) + " %");
+      if(p.e && "Nocturnal" in p.e) parts.push("nuit");
+      return pRow(p, pBadge(parts.join(" · "), enScore(p) > 0));
+    }).join("");
+    $("pasN").textContent = "Classement pour : " + w[2];
+    $("pasList").innerHTML = h;
+  }
   function renderPas(){
     if(!D){ loadData().then(renderPas).catch(function(){ $("pasList").innerHTML = '<div class="card warn">Données indisponibles.</div>'; }); return; }
     $("pasF").querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x.dataset.f === pasFilter); });
     var q = norm($("pasQ").value.trim());
+    $("pasW").style.display = pasFilter === "work" ? "" : "none";
+    $("pasW").querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x.dataset.w === pasWork); });
+    if(pasFilter === "work" && pasWork){ renderPasWork(q); return; }
     var list = D.pas.filter(function(p){
       var f = pasFilter;
       if(f === "pos" && p.r <= 0) return false;
@@ -2007,6 +2047,11 @@ details.more>summary::-webkit-details-marker{display:none}
     $("pasF").appendChild(b);
   });
   $("pasQ").addEventListener("input", renderPas);
+  (function(){
+    var mk = function(k, html){ var b = document.createElement("button"); b.innerHTML = html; b.dataset.w = k; b.addEventListener("click", function(){ pasWork = k; renderPas(); }); $("pasW").appendChild(b); };
+    mk("", "Toutes");
+    WORK.forEach(function(w){ mk(w[0], wkIcon(w) + " " + esc(w[2])); });
+  })();
   function renderPalsTab(){ renderDex(); renderBr(); renderPas(); if(state.sub.pals === "Objets") renderObj(); }
 
   /* ---------- Types ---------- */
