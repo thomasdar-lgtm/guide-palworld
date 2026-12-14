@@ -362,7 +362,7 @@ details.more>summary::-webkit-details-marker{display:none}
     </div>
     <div class="card tip">
       <h3>À propos de cette carte</h3>
-      <p>Fond : carte de <b>Palpedia</b> (palpedia.net), calée sur les coordonnées du jeu (X vers l'est, Y vers le nord). Positions des Alphas approximatives. Carte de l'Arbre-Monde (bouton 🌳) : texture du jeu via palworld-lens (licence MIT), Alphas et lieux de l'Arbre-Monde tirés des fichiers du jeu. Visuels du jeu © Pocketpair, usage non commercial.</p>
+      <p>Fond : <b>cartes officielles du jeu</b> (Palpagos et Arbre-Monde, textures du jeu via palworld-lens, licence MIT), calées exactement sur les coordonnées du jeu (X vers l'est, Y vers le nord). Positions des Alphas approximatives. Bouton 🌳 : l'Arbre-Monde, avec ses Alphas et lieux tirés des fichiers du jeu. Visuels du jeu © Pocketpair, usage non commercial.</p>
       <p class="sp"><a class="btn ghost" style="display:inline-block;text-decoration:none" href="https://palworld.th.gl/" target="_blank" rel="noopener">Ouvrir une carte complète du jeu ↗</a></p>
     </div>
     </details>
@@ -1198,7 +1198,7 @@ details.more>summary::-webkit-details-marker{display:none}
 
 </main>
 
-<footer>Guide Palworld 1.0 · v44 · données version 1.0.2<br><button id="updBtn" type="button">🔄 Rechercher une mise à jour (v44)</button></footer>
+<footer>Guide Palworld 1.0 · v45 · données version 1.0.2<br><button id="updBtn" type="button">🔄 Rechercher une mise à jour (v45)</button></footer>
 
 <nav class="bnav" id="bnav">
   <button data-t="accueil"><img class="ic" src="nav-accueil.png" alt="">Accueil</button>
@@ -1245,7 +1245,7 @@ details.more>summary::-webkit-details-marker{display:none}
 <script>
 (function(){
   "use strict";
-  var APP_VERSION = "44";
+  var APP_VERSION = "45";
   var KEY = "pwguide_v1";
   var TABS = {accueil:"Accueil", pals:"Pals", carte:"Carte", guide:"Guide"};
 
@@ -2431,12 +2431,14 @@ details.more>summary::-webkit-details-marker{display:none}
       g.appendChild(el("line", {x1:-2000, y1:v, x2:2000, y2:v, stroke:ax ? "var(--axis)" : "var(--grid)", "stroke-width":1, "vector-effect":"non-scaling-stroke"}));
     }
   }
-  var EMB = {W:1290, H:1209, cal:{ax:0.406, bx:802, ay:-0.404, by:367}, src:"carte-palworld.jpg"};
+  /* Carte de Palpagos : texture du jeu (via palworld-lens, MIT), bornes officielles DT_WorldMapUIData converties en coordonnées du jeu */
+  var EMB = {W:3072, H:3072, cal:{ax:0.973486, bx:1871.150, ay:-0.973252, by:1003.532}, src:"carte-palpagos.jpg"};
   var PRESETS = [
     {W:1290, H:1209, cal:{ax:0.406, bx:802, ay:-0.404, by:367}},
     {W:2106, H:2160, cal:{ax:0.6894, bx:1313.0, ay:-0.686, by:708.9}}
   ];
   if(!state.emb || typeof state.emb !== "object") state.emb = {on:1, op:1};
+  if(state.emb.v !== 2){ state.emb.cal = null; state.emb.on = 1; state.emb.v = 2; }
   if(state.bg && state.bg.cal && (state.bg.cal.bx === 822.63 || state.bg.cal.bx === 1348)){ var kp = PRESETS.filter(function(pr){ return pr.W === state.bg.W && pr.H === state.bg.H; })[0]; if(kp) state.bg.cal = kp.cal; }
   function curBg(){
     if(state.bg) return imgURL ? {B:state.bg, url:imgURL, user:true} : null;
@@ -2769,14 +2771,14 @@ details.more>summary::-webkit-details-marker{display:none}
     if(!cb && state.bg){ b.innerHTML = '<p class="mut">Chargement de ta capture…</p>'; return; }
     if(!cb){
       b.innerHTML = '<p>Pour avoir la vraie carte en dessous, importe une image de la carte. Elle reste uniquement sur ton téléphone.</p>' +
-        '<div class="step"><div class="num">1</div><div>Fichier <b>carte-palworld.jpg</b> fourni avec le guide : calage automatique.</div></div>' +
+        '<div class="step"><div class="num">1</div><div>Carte officielle du jeu fournie avec le guide : calage exact.</div></div>' +
         '<div class="step"><div class="num">2</div><div>Ou ta propre capture de la carte du jeu : touche ensuite <b>2 tours</b> pour la caler.</div></div>' +
         '<div class="sp"><button class="btn" id="bgImp">Importer une image</button></div>';
       $("bgImp").addEventListener("click", function(){ $("bgFile").click(); });
       return;
     }
     var B = cb.B;
-    b.innerHTML = '<p>' + (cb.user ? '🖼️ <b>Ta capture</b>' : '🗺️ <b>Carte intégrée</b> <span class="mut">· Palpedia</span>') + (B.cal ? '' : ' · ⚠️ non calée') + '</p>' +
+    b.innerHTML = '<p>' + (cb.user ? '🖼️ <b>Ta capture</b>' : '🗺️ <b>Carte intégrée</b> <span class="mut">· carte du jeu</span>') + (B.cal ? '' : ' · ⚠️ non calée') + '</p>' +
       '<label class="sw"><input type="checkbox" id="bgOn"' + (B.on ? " checked" : "") + '> Afficher la carte</label>' +
       '<div class="sw"><span class="mut">Opacité</span><input type="range" id="bgOp" min="20" max="100" value="' + Math.round(B.op * 100) + '"></div>' +
       '<div class="row2 sp"><button class="btn ghost" id="bgCal">Recaler</button>' +
